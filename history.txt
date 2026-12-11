@@ -1,0 +1,569 @@
+   73  ls
+   74  nano count10.sh
+   75  cat count.sh
+   76  cat count10.sh
+   77  git add .
+   78  git commit -m "The issue is solved. fixes #11"
+   79  git branch
+   80  git push 
+   81  git checkout -b ONE-V1
+   82  ls
+   83  nano count1.sh
+   84  git add .
+   85  git commit -m "Modified task1"
+   86  git push -u origin ONE-V1
+   87  git checkout main
+   88  git checkout -b ONE-V2
+   89  nano count1.sh
+   90  git add .
+   91  git commit -m "Modified task1 from branch 2"
+   92  git push -u origin ONE-V2
+   93  git checkout main
+   94  git merge ONE-V1
+   95  git merge ONE-V2
+   96  nano count1.sh
+   97  git merge ONE-V2
+   98  git merge ONE-V1
+   99  git push -u origin main
+  100  git pull
+  101  git pull --no-rebase origin main
+  102  git status
+  103  git merge --abort
+  104  git pull --no-rebase origin main
+  105  git status
+  106  cat count1.sh
+  107  git checkout -b TWO-V1
+  108  nano count2.sh
+  109  git add .
+  110  git commit -m "Made changes to task 2 from TWO-V1"
+  111  git push -u origin TWO-V1
+  112  git checkout main
+  113  git push -u origin TWO-V2
+  114  git checkout -b TWO-V2
+  115  nano count2.sh
+  116  git add .
+  117  git commit -m "Made changes to task 2 from TWO-V2"
+  118  git push -u origin TWO-V2
+  119  git checkout main
+  120  git pull
+  121  cat count2.sh
+  122  gh repo create lab6a --public --clone
+  123  cd lab6a
+  124  echo "Created A new repo">README.md
+  125  cat READ.md
+  126  cat README.md
+  127  git add .
+  128  git commit -m "Added a readme file"
+  129  git push -u origin main
+  130  git status
+  131  git branch -m master main
+  132  git push -u origin main
+  133  gh api -X PUT repos/VanessaAigbekaen/lab6a/collaborators/vanessaaigbekaen88-debug
+  134  gh api repos/VanessaAigbekaen/lab6a/collaborators/vanessaaigbekaen88-debug
+  135  gh api -X DELETE repos/VanessaAigbekaen/lab6a/collaborators/vanessaaigbekaen88-debug
+  136  gh api repos/VanessaAigbekaen/lab6a/collaborators/vanessaaigbekaen88-debug
+  137  gh issue create --repo VanessaAigbekaen/lab6a --title "create hello world file" --body "echo hello Pearse from lab6" --assignee VanessaAigbekaen --label enhancement
+  138  git switch -c Q12345
+  139  echo 'echo hello Pearse from lab6' > hello.sh
+  140  git add hello.sh
+  141  cd lab6a
+  142  git branch
+  143  git switch -c Q12345
+  144  echo 'echo hello Pearse from lab6' > hello.sh
+  145  git add hello.sh
+  146  git commit -m "add hello world file"
+  147  git push -u origin Q12345
+  148  gh issue list --repo your-username/lab6a
+  149  git branch
+  150  gh pr create --repo VanessaAigbekaen/lab6a --base main --head Q12345 --title "Merge Q12345" --body "Pull request for merge Q12345 branch"
+  151  gh pr merge Q12345 --repo VanessaAigbekaen/lab6a --merge
+  152  gh repo create lab9a --public --clone
+  153  cd lab9a
+  154  git branch
+  155  git status
+  156  git branch -m master main
+  157  git status
+  158  git pull
+  159  nano validate-data.sh
+  160  cat validate-data.sh
+  161  nano validate-data.sh
+  162  cat validate-data.sh
+  163  bash validate-data.sh "Vanessa" "089572"
+  164  nano validate-data.sh
+  165  bash validate-data.sh "pearse mccarthy" "0831122334"
+  166  bash validate-data.sh "pearse mccarthy" "08311223344"
+  167  bash validate-data.sh "pearseT mccarthy" "0831122334"
+  168  mkdir -p .github/workflows
+  169  cd .github
+  170  cd workflows
+  171  nano basictests.yml
+  172  cd ..
+  173  git add .
+  174  git status
+  175  git commit -m "Added .sh and .yml file "
+  176  git push -u origin main
+  177  gh issue close 1
+  178  gh issue close 2
+  179  gh issue close 3
+  180  git checkout -b test
+  181  nano basictests.yml
+  182  nano validate-data.sh
+  183  git add .
+  184  git commit -m "added from branch test"
+  185  git push -u origin test
+  186  cd .github
+  187  cd workflows
+  188  nano basictests.yml
+  189  cd ..
+  190  git add .
+  191  git commit -m "Added test branch i yaml"
+  192  git branch
+  193  git push
+  194  ls
+  195  nano .github/workflows/basictests.yml
+  196  cat > .github/workflows/basictests.yml << 'EOF'
+  197  name: Test Bash Script
+  198  on:
+  199    push:
+  200      branches:
+  201        - main
+  202  jobs:
+  203    lab9-basic-tests:
+  204      runs-on: ubuntu-latest
+  205      steps:
+  206        - name: Check out repository
+  207          uses: actions/checkout@v4
+  208        - name: Make script executable
+  209          run: chmod +x validate-data.sh
+  210        - name: Run and verify output
+  211          run: |
+  212            check() {
+  213              OUTPUT=$(bash validate-data.sh "$1" "$2")
+  214              echo "Script output was: $OUTPUT"
+  215              if [ "$OUTPUT" = "$3" ]; then
+  216                echo "Test Passed!"
+  217              else
+  218                echo "Test Failed"
+  219                exit 1
+  220              fi
+  221            }
+  222            check "pearse mccarthy" "0831122334" PASS
+  223            check "pearse mccarthy" "08311223344" FAIL
+  224            check "pearseT mccarthy" "0831122334" FAIL
+  225  EOF
+  226  nano .github/workflows/basictests.yml
+  227  cat > .github/workflows/basictests.yml << 'EOF'
+  228  name: Test Bash Script
+  229  on:
+  230    push:
+  231      branches:
+  232        - main
+  233        - test
+  234  jobs:
+  235    lab9-basic-tests:
+  236      runs-on: ubuntu-latest
+  237      steps:
+  238        - name: Check out repository
+  239          uses: actions/checkout@v4
+  240        - name: Make script executable
+  241          run: chmod +x validate-data.sh
+  242        - name: Run and verify output
+  243          run: |
+  244            check() {
+  245              OUTPUT=$(bash validate-data.sh "$1" "$2")
+  246              echo "Script output was: $OUTPUT"
+  247              if [ "$OUTPUT" = "$3" ]; then
+  248                echo "Test Passed!"
+  249              else
+  250                echo "Test Failed"
+  251                exit 1
+  252              fi
+  253            }
+  254            check "pearse mccarthy" "0831122334" PASS
+  255            check "pearse mccarthy" "08311223344" FAIL
+  256            check "pearseT mccarthy" "0831122334" FAIL
+  257  EOF
+  258  nano .github/workflows/basictests.yml
+  259  git add .
+  260  git commit -m "branch test"
+  261  git push
+  262  cat > .github/workflows/basictests.yml << 'EOF'
+  263  name: Test Bash Script
+  264  on:
+  265    push:
+  266      branches: [main, test]
+  267  jobs:
+  268    lab9-basic-tests:
+  269      runs-on: ubuntu-latest
+  270      steps:
+  271        - name: Check out repository
+  272          uses: actions/checkout@v4
+  273        - name: Make script executable
+  274          run: chmod +x validate-data.sh
+  275        - name: Run and verify output
+  276          run: |
+  277            check() {
+  278              OUTPUT=$(bash validate-data.sh "$1" "$2")
+  279              echo "Script output was: $OUTPUT"
+  280              if [ "$OUTPUT" = "$3" ]; then
+  281                echo "Test Passed!"
+  282              else
+  283                echo "Test Failed"
+  284                exit 1
+  285              fi
+  286            }
+  287            check "pearse mccarthy" "0831122334" PASS
+  288            check "pearse mccarthy" "08311223344" FAIL
+  289            check "pearseT mccarthy" "0831122334" FAIL
+  290  EOF
+  291  nano .github/workflows/basictests.yml
+  292  git add .
+  293  ls
+  294  git commit -m "branch tes"
+  295  git push
+  296  cat > .github/workflows/basictests.yml << 'EOF'
+  297  name: Test Bash Script
+  298  on:
+  299    push:
+  300      branches: [main, test]
+  301  jobs:
+  302    lab9-basic-tests:
+  303      runs-on: ubuntu-latest
+  304      steps:
+  305        - name: Check out repository
+  306          uses: actions/checkout@v4
+  307        - name: Make script executable
+  308          run: chmod +x validate-data.sh
+  309        - name: Run and verify output
+  310          run: |
+  311            check() {
+  312              OUTPUT=$(bash validate-data.sh "$1" "$2")
+  313              echo "Script output was: $OUTPUT"
+  314              if [ "$OUTPUT" = "$3" ]; then
+  315                echo "Test Passed!"
+  316              else
+  317                echo "Test Failed"
+  318                exit 1
+  319              fi
+  320            }
+  321            check "pearse mccarthy" "0831122334" PASS
+  322            check "pearse mccarthy" "08311223344" FAIL
+  323            check "pearseT mccarthy" "0831122334" PASS
+  324  EOF
+  325  git add .
+  326  git commit -m "brach test 1a"
+  327  git push
+  328  git checkout main
+  329  git pull
+  330  git merge test
+  331  git push -u origin main
+  332  cd ..
+  333  ls
+  334  mkdir container && cd container
+  335  cp doct.tar ..
+  336  cp ./doct.tar
+  337  cp ../doc.tar .
+  338  ls
+  339  tar xvf doc.tar
+  340  cd docker-bash
+  341  ls
+  342  cat dockerfile
+  343  cat hellow.sh
+  344  docker build -t bash
+  345  docker build -t bash .
+  346  docker run -t bash 
+  347  ls
+  348  cd ..
+  349  cd docker-py2test 
+  350  ls
+  351  cat dockerfile
+  352  ls
+  353  cd 
+  354  cd container
+  355  cd docker-your-bash
+  356  ls
+  357  nano dockerfile
+  358  cat dockerfile
+  359  ls
+  360  nano dockerfile
+  361  docker build -t ur-bash .
+  362  docker run -t ur-bash
+  363  cat urhellow.sh
+  364  docker ps -a
+  365  cd ../docker-py2test
+  366  ls
+  367  docker build -t py2test1 .
+  368  docker run -t py2test1
+  369  cd ../docker-py3test
+  370  ls
+  371  cd ../docker-py2test
+  372  nano dockerfile
+  373  aigbekaenvanessa54@cloudshell:~/container/docker-py2test$ cd ../docker-py3test
+  374  nano dockerfile
+  375  cd ../docker-py3test
+  376  nano dockerfile
+  377  docker build -t py3test .
+  378  docker run -t py3test
+  379  docker ps -a
+  380  gh repo create lab11 --public --clone
+  381  gh repo create lab11a --public --clone
+  382  cd lab11a
+  383  nano index.html
+  384  git branch -m master main
+  385  git status
+  386  mkdir -p .github/workflows
+  387  nano .github/workflows/cicd.yml
+  388  git add . 
+  389  git commit -m "v1"
+  390  git push -u main
+  391  git push -u origin main
+  392  ls
+  393  cat> .GitHub/workflows/cicd.yml<<
+  394  'EOF'
+  395  name: HTML CI/CD Pipeline
+  396  on:
+  397  permissions:
+  398  jobs:
+  399  EOF
+  400  cat>.github/workflows/cicd.yml<<
+  401  'EOF'
+  402  name: HTML CI/CD Pipeline
+  403  on:
+  404  permissions:
+  405  jobs:
+  406  EOF
+  407  cat > .github/workflows/cicd.yml <<'EOF'
+  408  name: HTML CI/CD Pipeline
+  409  on:
+  410    push:
+  411      branches: [ main ]
+  412  permissions:
+  413    contents: read
+  414    pages: write
+  415    id-token: write
+  416  jobs:
+  417    ci-test:
+  418      runs-on: ubuntu-latest
+  419      steps:
+  420        - name: Checkout code
+  421          uses: actions/checkout@v4
+  422        - name: Validate HTML syntax
+  423          uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+  424          with:
+  425            root: ./
+  426    cd-deploy:
+  427      needs: ci-test
+  428      runs-on: ubuntu-latest
+  429      environment:
+  430        name: github-pages
+  431        url: ${{ steps.deployment.outputs.page_url }}
+  432      steps:
+  433        - name: Checkout code
+  434          uses: actions/checkout@v4
+  435        - name: Setup Pages
+  436          uses: actions/configure-pages@v5
+  437        - name: Upload site
+  438          uses: actions/upload-pages-artifact@v3
+  439          with:
+  440            path: ./
+  441        - name: Deploy to GitHub Pages
+  442          id: deployment
+  443          uses: actions/deploy-pages@v4
+  444  EOF
+  445  git add .
+  446  git commit -m "v2"
+  447  git status
+  448  git push
+  449  cat index.html
+  450  nano index.html
+  451  git add .
+  452  git commit -m "v3"
+  453  git push
+  454  nano index.html
+  455  git add .
+  456  git commit -m "v4"
+  457  git push
+  458  nano index.html
+  459  git add .
+  460  git commit -m "v5"
+  461  git push
+  462  nano .github/workflows/cicd.yml
+  463  nano .github/workflows/bash-ci.yml
+  464  nano hello.sh
+  465  git add .
+  466  git commit -m "v6"
+  467  git push
+  468  nano hello.sh
+  469  git add .
+  470  git commit -m "v7"
+  471  git push
+  472  history 1
+  473  git clone https://github.com/pearse1104/DevOpsCA2q1
+  474  cd DevOpsCA2q1
+  475  ls
+  476  cat cicd.yml
+  477  cd ..
+  478  git clone git@github.com:VanessaAigbekaen/DevOpsCA2q1.git
+  479  mkdir ca2 && cd ca2
+  480  git clone git@github.com:VanessaAigbekaen/DevOpsCA2q1.git
+  481  git status
+  482  git branch
+  483  cd DevOpsCA2q1
+  484  git status
+  485  nano index.html
+  486  mkdir -p .github/workflows
+  487  nano .github/workflows/cicd.yml
+  488  git add .
+  489  git commit -m "v1"
+  490  git push -u origin main
+  491  nano .github/workflows/cicd.yml
+  492  git add .
+  493  git commit -m "v2"
+  494  git push
+  495  nano .github/workflows/cicd.yml
+  496  git add .
+  497  git commit -m "v3"
+  498  git push
+  499  cat > .github/workflows/<file> << 'EOF'
+  500  name: devops ca2 CI/CD Pipeline
+  501  on:
+  502  permissions:
+  503  jobs:
+  504  EOF
+  505  cat > .github/workflows/cicd.yml << 'EOF'
+name: devops ca2 CI/CD Pipeline
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.html' # Only triggers if an HTML file is added or modified
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  ci-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Validate HTML syntax
+        uses: Cyb3r-Jak3/html5validator-action@v7.2.0
+        with:
+          root: .
+
+  cd-deploy:
+    needs: ci-html
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Upload site files
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: '.'
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+EOF
+
+  506  cat .github/workflows/cicd.yml
+  507  nano index.html
+  508  git add .
+  509  git commit -m "v4"
+  510  git push
+  511  whoami>ME.txt
+  512  history 473> history.txt
+  513  git add .
+  514  git commit -m "Added a files"
+  515  git push
+  516  cd ..
+  517  git clone git@github.com:VanessaAigbekaen/DevOpsCA2q2.git
+  518  cd DevOpsCA2q2
+  519  git status
+  520  nano hello.sh
+  521  nano index.html
+  522  mkdir -p .github/workflows
+  523  nano .github/workflows/bash-ci.yml
+  524  cat > .github/workflows/bash-ci.yml << 'EOF'
+name: CA2
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '**.sh' # Only triggers if an SH file is added or modifieD
+
+jobs:
+  ci-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Bash Syntax & ShellCheck Linter
+        run: |
+          # Find all .sh files in the repo and check each one
+          find . -name "*.sh" -type f | while read -r script; do
+            echo "Checking $script..."
+            bash -n "$script"      # Built-in Bash syntax check
+            shellcheck "$script"   # Static analysis for common Bash bugs
+          done
+EOF
+
+  525  git add .
+  526  git commit -m "v1"
+  527  git push -u origin main
+  528  cat hello.sh
+  529  nano hello.sh
+  530  git add .
+  531  git commit -m "v2"
+  532  git push
+  533  git checkout -b BASH-CI
+  534  ls
+  535  nano .github/workflows/bash-ci.yml
+  536  cat hello.sh
+  537  cat > .github/workflows/bash-ci.yml << 'EOF'
+name: CA2
+
+on:
+  push:
+    branches: [ BASH-CI ]
+    paths:
+      - '**.sh' # Only triggers if an SH file is added or modifieD
+
+jobs:
+  ci-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Run Bash Syntax & ShellCheck Linter
+        run: |
+          # Find all .sh files in the repo and check each one
+          find . -name "*.sh" -type f | while read -r script; do
+            echo "Checking $script..."
+            bash -n "$script"      # Built-in Bash syntax check
+            shellcheck "$script"   # Static analysis for common Bash bugs
+          done
+EOF
+
+  538  nano hello.sh
+  539  git add .
+  540  git commit -m "From BASH bRANCH"
+  541  git push -u origin BASH-CI
+  542  git checkout main
+  543  git pull
+  544  whoami > Me.txt
+  545  history 473 > history.txt
